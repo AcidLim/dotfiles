@@ -1,0 +1,55 @@
+// 70 装饰 —— 圆角 / 边框绘制（与 umbriel rule/70-decoration.toml 同步）
+//
+// niri 没有标题栏，所以 umbriel 的「浮动窗口才有标题栏 + 红绿灯」在这边没有对应项。
+// 全局圆角 0 在 00-defaults.kdl，这里只处理浮动窗口和例外。
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Noctalia / Quickshell 自己的窗口保持直角（自己画背景，裁圆角会露底）
+window-rule {
+    match app-id=r"^dev\.noctalia\."
+    match app-id=r"^org\.quickshell$"
+    geometry-corner-radius 0
+    clip-to-geometry false
+}
+
+// 全屏工具：不画边框、不要阴影（umbriel: border_effect = off + shadow = false）
+window-rule {
+    match title="^gsr ui$"
+    focus-ring { off; }
+    shadow { off; }
+}
+window-rule {
+    match app-id=r"^waydroid$"
+    focus-ring { off; }
+    shadow { off; }
+}
+// ---- 阴影：用强度区分聚焦窗口 ----
+// 全局（appearance.kdl）是弱阴影基线，聚焦时加厚、加散、加黑。
+// is-focused 是实时状态，切换焦点立刻重新求值。
+window-rule {
+    match is-focused=true
+    shadow {
+        on
+        softness 36
+        spread 6
+        offset x=-6 y=-6
+        color "rgba(0, 0, 0, 0.65)"
+    }
+}
+
+// 未聚焦：几乎不画阴影，进一步拉开对比
+window-rule {
+    match is-focused=false
+    shadow {
+        on
+        softness 12
+        spread 0
+        offset x=-3 y=-3
+        color "rgba(0, 0, 0, 0.3)"
+    }
+}

@@ -1,0 +1,113 @@
+// 10 浮动 —— 只负责 open-floating（与 umbriel rule/10-float.toml 同步）
+//
+// 尺寸见 20-size.kdl，位置/焦点/全屏见 30-placement.kdl。
+
+window-rule {
+    match app-id=r"^quickterminal$"
+    match app-id=r"^imv$"
+    match app-id=r"^com\.gabm\.satty$"
+    match app-id=r"^media_info$"
+    match app-id=r"^video2gif$"
+    match app-id=r"^floating-term$"
+    match app-id=r"^shorinclip$"
+    match app-id=r"^nm-connection-editor$"
+    match app-id=r"^niri-quick-switch$"
+    match app-id=r"^blueman-manager$"
+    match app-id=r"^flameshot$"
+    match app-id=r"^com\.github\.hluk\.copyq$"
+    match app-id=r"^be\.alexandervanhee\.gradia$"
+    match app-id=r"^waypaper$"
+    match app-id=r"^clipse-gui$"
+    match app-id=r"^btrfs-assistant$"
+    match app-id=r"^markpix$"
+    match app-id=r"^better_control\.py$"
+    match app-id=r"^niri-hotkey-menu$"
+    match app-id=r"^bluetui$"
+    match app-id=r"^impala$"
+    match app-id=r"^clipse$"
+    match app-id=r"^waydroid$"
+    match app-id=r"^gnome-calculator$"
+    match app-id=r"^org\.gnome\.Calculator$"
+    match app-id=r"^org\.gnome\.FileRoller$"
+    match app-id=r"^org\.gnome\.Nautilus$"
+    match app-id=r"^org\.gnome\.Loupe$"
+    match app-id=r"^org\.gnome\.Totem$"
+    match app-id=r"^org\.gnome\.Photos$"
+    match app-id=r"^galculator$"
+    match app-id=r"^xdg-desktop-portal$"
+    match app-id=r"^zoom$"
+    match app-id=r"org\.quickshell$"
+    match app-id=r"^dev\.noctalia\.Noctalia$"
+    match app-id=r"^wine$"
+    match app-id=r"^thunar$"
+    match app-id=r"^com\.follow\.clash$"
+    match app-id=r"^localsend$"
+    match app-id=r"^io\.ente\.auth$"
+    match app-id=r"^io\.github\.nirimod$"
+    match app-id=r"^scrcpy$"
+    match app-id=r"^com\.obsproject\.Studio$"
+    open-floating true
+}
+
+// ---- 应用 + 标题 双重限定 ----
+window-rule {
+    match app-id=r"^steam$" title="Friends List"
+    match app-id=r"^steam$" title="好友列表"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^org\.gnome\.clocks$" title="时钟"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^blueberry\.py$" title="蓝牙"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^org\.pulseaudio\.pavucontrol$" title="音量控制"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^fcitx$" title="Fcitx5 Input Window"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^jetbrains-rustrover$" title="^(欢迎访问|Welcome to) RustRover$"
+    open-floating true
+}
+window-rule {
+    match app-id=r"^jetbrains-studio$" title="^(欢迎访问|Welcome to) Android Studio$"
+    open-floating true
+}
+
+// QQ：主窗、聊天记录、文件、设置、天气 都以浮层出现
+window-rule {
+    match app-id=r"^QQ$" title="^QQ$"
+    match app-id=r"^QQ$" title="^群聊的聊天记录$"
+    match app-id=r"^QQ$" title="^文件$"
+    match app-id=r"^QQ$" title="^设置$"
+    match app-id=r"^QQ$" title="^天气$"
+    open-floating true
+}
+
+// ---- 只看标题的通用浮层 ----
+window-rule {
+    match title="^群聊的聊天记录$"
+    match title="^聊天记录$"
+    match title="^群相册$"
+    match title="^日历$"
+    match title="^重命名$"
+    match title="^Steam 设置$"
+    match title="^另存为$"
+    match title="^gsr ui$"
+    match title="(画中画|Picture-in-Picture)"
+    match title="(图片查看器|Image Viewer|图片和视频|Image and Video Viewer|视频播放器|Video Player|Videos)"
+    open-floating true
+}
+
+// ---- 强制平铺（覆盖「对话框默认浮动」）----
+window-rule {
+    match app-id=r"^gnome-control-center$"
+    match app-id=r"^pavucontrol$"
+    open-floating false
+}

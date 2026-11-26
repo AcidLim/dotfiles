@@ -1,0 +1,39 @@
+// 80 覆写 —— 特殊场景，必须排在本目录最后（与 umbriel rule/80-override.toml 同步）
+//
+// 这里会重新设置 40-blur / 60-opacity 已经设过的字段，是唯一依赖顺序的文件。
+
+// ---- 游戏 ----
+window-rule {
+    match app-id=r"^steam_app_.*"
+    match app-id=r"^gamescope$"
+    match app-id=r"^wine$"
+    match title=r"(?i)genshin impact|zenless zone zero|victoria 3|Minecraft|Endfield"
+    opacity 1.0
+    background-effect {
+        blur false
+    }
+    draw-border-with-background false
+}
+
+// ---- 媒体播放器 ----
+window-rule {
+    match app-id=r"^mpv$"
+    match app-id=r"^celluloid$"
+    match app-id=r"^kazumi$"
+    match app-id=r"^org\.kde\.kdenlive$"
+    match app-id=r"^virt-manager$"
+    opacity 1.0
+}
+
+// ---- 视频 / 图片查看器（含画中画）----
+window-rule {
+    match title="(画中画|Picture-in-Picture)"
+    match title="(图片查看器|Image Viewer|图片和视频|Image and Video Viewer|视频播放器|Video Player|Videos)"
+    opacity 1.0
+}
+window-rule {
+    match app-id=r"^org\.gnome\.Loupe$"
+    match app-id=r"^org\.gnome\.Totem$"
+    match app-id=r"^org\.gnome\.Photos$"
+    opacity 1.0
+}

@@ -1,0 +1,9 @@
+// 开机自启（对应 umbriel config.toml 的 [general] autostart）
+spawn-sh-at-startup "noctalia"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-sh-at-startup "systemctl --user set-environment XDG_SESSION_CLASS=user"
+spawn-at-startup "fcitx5"
+spawn-at-startup "~/.config/niri/scripts/screenshot-sound.sh"
+spawn-at-startup "xhost" "+si:localuser:root"
+spawn-sh-at-startup "sleep 3 && noctalia msg wallpaper-random"
+spawn-at-startup "systemctl" "--user" "start" "linuxqq-clipsync"

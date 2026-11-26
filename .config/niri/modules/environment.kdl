@@ -1,0 +1,12 @@
+// 环境变量（原 niri-noctalia.kdl 顶部）
+environment {
+    LANGUAGE "zh_CN:en"
+    LANG "zh_CN.UTF-8"
+    XMODIFIERS "@im=fcitx"
+    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_QPA_PLATFORMTHEME_QT6 "gtk3"
+    QS_ICON_THEME "Adwaita"
+    // GTK 渲染器；N 卡双显卡如遇 GTK 应用启动慢可打开
+    //GSK_RENDERER "gl"
+    EDITOR "nvim"
+}

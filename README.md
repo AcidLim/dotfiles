@@ -35,13 +35,12 @@
 ```Plain Text
 dotfiles/
 ├── .config/                       # → ~/.config（逐项软链接）
-│   ├── niri/                      # Niri 合成器：noctalia 会话配置
-│   │   ├── niri-noctalia.kdl      # 会话主配置（include noctalia/*.kdl）
-│   │   ├── noctalia/              # 拆分的模块：layout/binds/blur/…
-│   │   ├── cfg/                   # 通用基础片段
-│   │   ├── scripts/               # niri 辅助脚本（截图音效、窗口拾取、硬杀窗口）
-│   │   ├── dms/                   # DMS 时期的历史片段（保留备用）
-│   │   └── config.kdl             # 单文件版历史配置
+│   ├── niri/                      # Niri 合成器（结构与 umbriel 同构）
+│   │   ├── niri-noctalia.kdl      # 会话主配置：只留全局开关 + include 列表
+│   │   ├── modules/               # appearance/layout/input/outputs/animations/binds/…
+│   │   │   └── rule/              # 窗口/层规则，00→80 编号即优先级
+│   │   ├── dms/                   # DMS 时期的历史片段（niri-dms.kdl 仍在用）
+│   │   └── scripts/               # 截图音效、窗口拾取、硬杀窗口
 │   ├── umbriel/                   # Umbriel 合成器配置
 │   │   ├── config.toml            # 主配置：只留 include 顺序 + general + environment
 │   │   ├── modules/               # appearance/input/layout/animations/binds/outputs/scratchpad

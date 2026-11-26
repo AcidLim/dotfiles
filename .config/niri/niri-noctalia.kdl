@@ -1,108 +1,49 @@
+// ==============================================================================
+// Niri 会话主配置 —— 结构与 umbriel 的 config.toml 对应
+//
+//   config 入口（本文件）只留：全局开关 + include 列表
+//   modules/          按职责拆分（appearance/input/outputs/layout/animations/binds/…）
+//   modules/rule/     窗口与层规则，00→80 编号即优先级
+//   noctalia.kdl      noctalia 生成的配色（gitignore），最后 include 让它压过默认色
+//
+// 外观与 umbriel 对齐：gaps 6、2px 边框（无 focus-ring）、阴影 20/-4/-4、
+// 模糊 3/3/0.02/1.5、平铺直角、浮动 12px 圆角。
+// niri 没有标题栏，所以 umbriel 的「浮动窗口标题栏 + 红绿灯」在这边不适用。
+// ==============================================================================
+
 // 截图保存位置
 screenshot-path "~/Pictures/Screenshots/Niri-screenshots/%Y-%m-%d_%H-%M-%S.png"
-// 环境变量
 
-environment {
-    // 设置界面语言
-    LANGUAGE "zh_CN:en"
-    LANG "zh_CN.UTF-8"
-    // 输入法环境变量
-    XMODIFIERS "@im=fcitx"
-    // qt主题
-    QT_QPA_PLATFORMTHEME "gtk3"
-    QT_QPA_PLATFORMTHEME_QT6 "gtk3"
-    // 解决quickshell图标主题缺失问题
-    QS_ICON_THEME "Adwaita"
-    // GTK软件使用的渲染器，可以解决n卡双显卡导致的GTK应用启动缓慢问题，AMD或Intel单显卡不需要这行设置可以注释掉
-    //GSK_RENDERER "gl"
-    // 默认文本编辑器
-    EDITOR "nvim"
-}
-
-input {
-    keyboard {
-        xkb {
-        }
-	repeat-delay 250
-	repeat-rate 35
-    }
-
-    touchpad {
-        // off
-        tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
-        // nautural-scroll可以翻转触摸板滚动的方向
-        natural-scroll
-        //accel-speed -0.5
-        // accel-profile "flat"
-        // scroll-method "two-finger"
-        // disabled-on-external-mouse
-    }
-
-    mouse {
-        
-	// off
-        // natural-scroll
-        // 鼠标速度
-        accel-speed -0.15
-        // 禁用鼠标加速 
-        accel-profile "flat"
-	// scroll-method "no-scroll"
-        //speed of scroll,like:
-        //scroll-factor horizontal=2.0 vertical=-5.0 
-    }
-
-    trackpoint {
-        // off
-        // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "on-button-down"
-        // scroll-button 273
-        // scroll-button-lock
-        // middle-emulation
-    }
-}
-// 自动启动
-spawn-sh-at-startup "noctalia"
-// 询问管理员权限功能（身份验证）
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-//spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
-// GNOME tracker修复
-spawn-sh-at-startup "systemctl --user set-environment XDG_SESSION_CLASS=user"
-// 输入法
-spawn-at-startup "fcitx5" 
-// 截图音效的守护进程
-spawn-at-startup "~/.config/niri/scripts/screenshot-sound.sh"
-// 允许root通过用户的xwayland打开窗口
-spawn-at-startup "xhost" "+si:localuser:root"
-// 开启时自动随机更换一次壁纸
-spawn-sh-at-startup "sleep 3 && noctalia msg wallpaper-random"
-// x11<--> 剪贴板同步
-spawn-at-startup "systemctl" "--user" "start" "linuxqq-clipsync"
-
-// 取消启动niri时自动开启快捷键教程
-hotkey-overlay {
-    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-     skip-at-startup
-}
-
-// 隐藏窗口标题栏
+// 隐藏窗口标题栏（能用 CSD 的客户端走 CSD）
 prefer-no-csd
 
-// 自25.11版本起，niri的配置文件支持了拆分，每一条include都代表把已经拆分出去的配置文件嵌入进来。
+// 取消启动时自动弹出快捷键教程
+hotkey-overlay {
+    skip-at-startup
+}
 
-include "noctalia/layout.kdl"
-include "noctalia/animations.kdl"
-include "noctalia/binds.kdl"
-include "noctalia/supertab.kdl"
-include "noctalia/windowrules.kdl"
-include "noctalia/cursor.kdl"
-include "noctalia/outputs.kdl"
-include "noctalia/blur.kdl"
-include "noctalia/rules.kdl"
-include "noctalia/customwindowrules.kdl"
+// ---- 模块 ----
+include "modules/layout.kdl"
+include "modules/appearance.kdl"
+include "modules/environment.kdl"
+include "modules/input.kdl"
+include "modules/autostart.kdl"
+include "modules/outputs.kdl"
+include "modules/animations.kdl"
+include "modules/cursor.kdl"
+include "modules/binds.kdl"
+include "modules/supertab.kdl"
+
+// ---- 窗口 / 层规则：编号即优先级 ----
+include "modules/rule/00-defaults.kdl"
+include "modules/rule/10-float.kdl"
+include "modules/rule/20-size.kdl"
+include "modules/rule/30-placement.kdl"
+include "modules/rule/40-blur.kdl"
+include "modules/rule/50-layer.kdl"
+include "modules/rule/60-opacity.kdl"
+include "modules/rule/70-decoration.kdl"
+include "modules/rule/80-override.kdl"
+
+// ---- noctalia 生成的配色（gitignore；放在最后，跟随壁纸覆盖上面的默认色）----
 include "./noctalia.kdl"

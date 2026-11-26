@@ -1,0 +1,32 @@
+// 60 透明度（与 umbriel rule/60-opacity.toml 同步）
+//
+// 视频/图片查看器那种「强制不透明」在 80-override.kdl。
+
+window-rule {
+    match app-id=r"^org\.gnome\.Nautilus$"
+    match app-id=r"^org\.pwmt\.zathura$"
+    match app-id=r"^thunar$"
+    match app-id=r"^localsend$"
+    match app-id=r"^nm-connection-editor$"
+    match app-id=r"^io\.github\.nirimod$"
+    opacity 0.8
+}
+
+window-rule {
+    match app-id=r"^dev\.noctalia\.Noctalia$"
+    match app-id=r"^steam$"
+    match app-id=r"^obsidian$"
+    match app-id=r"^code$"
+    opacity 0.9
+}
+
+window-rule {
+    match app-id=r"^codium$"
+    match app-id=r"^xdg-desktop-portal-gtk$"
+    opacity 0.85
+}
+
+window-rule {
+    match app-id=r"^QQ$" title=r"^QQ$"
+    opacity 0.85
+}

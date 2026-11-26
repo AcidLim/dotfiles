@@ -1,0 +1,40 @@
+// 外观 —— 边框 / 焦点环 / 阴影 / 模糊参数
+//
+// 对应 umbriel modules/appearance.toml：
+//   border_width 2、corner_radius 0（在 rule/00-defaults.kdl）、
+//   shadow softness 20 offset -4,-4、blur passes 3 radius 3 noise 0.02 saturation 1.5
+//
+// 注意：niri 的 layout{} 只能有一个「同文件内」实例，跨 include 文件可以拆，
+// 所以间隙/列宽在 layout.kdl，边框/阴影在这里。
+
+layout {
+    // umbriel 不分 focus-ring 和 border，统一 2px 边框
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-color "#a6c8ff"
+        inactive-color "#43474e"
+        urgent-color "#ffb4ab"
+    }
+
+    // 这里是「未聚焦窗口」的弱阴影基线；聚焦窗口的强阴影在 rule/70-decoration.kdl
+    shadow {
+        on
+        softness 12
+        spread 0
+        offset x=-3 y=-3
+        color "rgba(0, 0, 0, 0.3)"
+    }
+}
+
+// umbriel appearance.blur：passes 3 / radius 3 / noise 0.02 / saturation 1.5
+// （niri 没有 brightness、contrast）
+blur {
+    passes 3
+    offset 3
+    noise 0.02
+    saturation 1.5
+}

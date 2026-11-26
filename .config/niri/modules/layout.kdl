@@ -1,0 +1,26 @@
+// 布局 —— 间隙 / 列宽 / 预设宽度 / struts
+//
+// 对应 umbriel modules/layout.toml（几何部分）。
+// niri 的 layout{} 是单例节点，但可以跨 include 文件拆分（同一文件里出现两次才会报错），
+// 所以这里和 appearance.kdl 各放一部分，跟 umbriel 的 layout/appearance 对应。
+
+layout {
+    // umbriel layout.gap = 6
+    gaps 6
+
+    center-focused-column "never"
+
+    // umbriel layout.extent_presets = [0.33333, 0.5, 0.66667]
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // umbriel layout.scrolling.default_extent_fraction = 0.5
+    default-column-width { proportion 0.5; }
+
+    // umbriel layout.struts 全 0（空块 = 全 0）
+    struts {
+    }
+}

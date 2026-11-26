@@ -1,0 +1,17 @@
+// 00 兜底 —— 无 match，命中所有窗口，必须排在本目录最前
+//
+// 与 umbriel rule/00-defaults.toml 对应：
+//   umbriel: corner_radius = 0 + blur = false
+//   niri   : 全局圆角 0；模糊默认不开（niri 不写 background-effect 就是不模糊）
+//
+// 注意：niri 的规则是「按出现顺序、逐属性后者覆盖前者」，
+// 且不能「取消」某个属性，只能设成另一个值 —— 所以兜底值要显式写出来。
+
+window-rule {
+    // umbriel appearance.corner_radius = 0；浮动窗口的 12 在 70-decoration.kdl
+    geometry-corner-radius 0
+    // 超出圆角的窗口内容裁掉（圆角为 0 时无副作用）
+    clip-to-geometry true
+    // 边框不画到窗口半透明背景里（否则竖直/水平缝隙会透出边框色）
+    draw-border-with-background false
+}

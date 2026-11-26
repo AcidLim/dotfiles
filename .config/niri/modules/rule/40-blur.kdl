@@ -1,0 +1,26 @@
+// 40 窗口模糊（与 umbriel rule/40-blur.toml 同步）
+//
+// 全局 blur 参数在 modules/appearance.kdl 的 blur{}。
+// 窗口默认不模糊（00-defaults 不写 background-effect），这里只做「开」。
+// xray false = 采样实时内容（umbriel blur_optimized = false）；想省 GPU 改成 true。
+
+window-rule {
+    match is-floating=true
+    background-effect {
+        xray false
+        blur true
+    }
+}
+
+window-rule {
+    match app-id=r"^org\.gnome\.Nautilus$"
+    match app-id=r"^org\.pwmt\.zathura$"
+    match app-id=r"^codium$"
+    match app-id=r"^steam$"
+    match app-id=r"^obsidian$"
+    match app-id=r"^app\.zen_browser\.zen$"
+    background-effect {
+        xray false
+        blur true
+    }
+}

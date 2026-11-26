@@ -1,0 +1,69 @@
+// 50 层规则 —— layer-rule，作用于 bar / launcher / 壁纸层
+//
+// 对应 umbriel rule/50-layer-blur.kdl。
+
+// 启动器：圆角 + 实时模糊
+layer-rule {
+    match namespace="^launcher$"
+    geometry-corner-radius 8
+    background-effect {
+        xray false
+        blur true
+    }
+}
+
+// 状态栏：不模糊、不圆角、不要阴影
+layer-rule {
+    match namespace="^noctalia-bar-bar$"
+    opacity 1.0
+    geometry-corner-radius 0
+    shadow { off; }
+    background-effect {
+        blur false
+    }
+}
+layer-rule {
+    match namespace="^noctalia-bar-main$"
+    opacity 1.0
+    geometry-corner-radius 0
+    shadow { off; }
+    background-effect {
+        blur false
+    }
+}
+layer-rule {
+    match namespace="^noctalia-bar-top_main$"
+    opacity 1.0
+    geometry-corner-radius 0
+    shadow { off; }
+    background-effect {
+        blur false
+    }
+}
+
+// 壁纸层塞进 backdrop（niri 独有，umbriel 无对应项）
+layer-rule {
+    match namespace="^mpvpaper$"
+    place-within-backdrop true
+}
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+layer-rule {
+    match namespace="^noctalia-overview*"
+    place-within-backdrop true
+}
+layer-rule{
+    match namespace="^noctalia-desktop-widget*"
+    background-effect{
+        xray false
+        blur false
+    }
+}
+// 注意：这里没有「Noctalia 面板类组件开模糊」那条规则。
+// umbriel 能这么写是因为它支持 blur_ignore_alpha（表面透明时不模糊），
+// niri 的 layer-rule 没有这个字段：只要 match 到就按表面矩形模糊，
+// 于是常驻的透明 dock（约屏幕底部 1/4）会被整块糊掉。
+// 需要时可先用 `niri msg layers` 确认具体 namespace，再单条放行（别用 dock）。
+

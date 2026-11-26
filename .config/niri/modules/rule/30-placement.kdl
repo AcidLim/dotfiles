@@ -1,0 +1,48 @@
+// 30 摆位 —— 浮动位置 / 焦点 / 全屏（与 umbriel rule/30-placement.toml 同步）
+//
+// niri 的 anchor 只支持 top/bottom/left/right/top-left/top-right/bottom-left/bottom-right，
+// 没有 umbriel 的 "center"；目前没有规则用到 center，所以不影响。
+
+window-rule {
+    match app-id=r"^quickterminal$"
+    default-floating-position x=20 y=50 relative-to="top"
+}
+
+window-rule {
+    match app-id=r"^shorinclip$"
+    default-floating-position x=0 y=18 relative-to="top"
+}
+
+window-rule {
+    match app-id=r"^localsend$"
+    default-floating-position x=700 y=280 relative-to="top-left"
+}
+
+window-rule {
+    match title="(画中画|Picture-in-Picture)"
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+
+// Steam 通知 toast：右下角且不抢焦点
+window-rule {
+    match app-id=r"^steam$" title=r"^notificationtoasts_\d+_desktop$"
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+
+// QQ 资料卡 / 天气不抢焦点
+window-rule {
+    match app-id=r"^QQ$" title="^资料卡$"
+    match app-id=r"^QQ$" title="^天气$"
+    open-focused false
+}
+
+// 直接全屏打开（无边框/无阴影见 70-decoration.kdl）
+window-rule {
+    match title="^gsr ui$"
+    open-fullscreen true
+}
+window-rule {
+    match app-id=r"^waydroid$"
+    open-fullscreen true
+}

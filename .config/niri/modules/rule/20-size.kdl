@@ -1,0 +1,101 @@
+// 20 尺寸 —— 开窗大小（与 umbriel rule/20-size.toml 同步）
+//
+// umbriel 的 default_floating_size_px → niri 的 default-column-width/default-window-height。
+// 浮动窗口用这组值当初始尺寸；平铺时就是列宽/窗高。
+
+window-rule {
+    match app-id=r"^com\.obsproject\.Studio$"
+    default-column-width { fixed 1316; }
+    default-window-height { fixed 834; }
+}
+
+window-rule {
+    match app-id=r"^quickterminal$"
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 560; }
+}
+
+window-rule {
+    match app-id=r"^shorinclip$"
+    match app-id=r"^clipse$"
+    default-column-width { fixed 625; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match app-id=r"^bluetui$"
+    match app-id=r"^impala$"
+    default-column-width { fixed 800; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id=r"^org\.gnome\.FileRoller$"
+    match app-id=r"^org\.gnome\.Nautilus$"
+    match app-id=r"^thunar$"
+    match app-id=r"^nm-connection-editor$"
+    match app-id=r"^io\.github\.nirimod$"
+    default-column-width { fixed 1500; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id=r"^com\.follow\.clash$"
+    match app-id=r"^localsend$"
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id=r"^QQ$" title="^QQ$"
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id=r"^QQ$" title="^设置$"
+    match app-id=r"^QQ$" title="^天气$"
+    default-column-width { fixed 800; }
+    default-window-height { fixed 1000; }
+}
+
+window-rule {
+    match app-id=r"^io\.ente\.auth$"
+    default-column-width { fixed 532; }
+    default-window-height { fixed 925; }
+}
+
+// umbriel: default_floating_size { width = 1.0 }（比例）
+window-rule {
+    match app-id=r"^wine$"
+    default-column-width { proportion 1.0; }
+}
+
+// umbriel: default_scrolling_extent = 0.5
+// nm-connection-editor 在 umbriel 里同时有 0.5 和 1500 两条（历史遗留），
+// niri 的列宽只有一个值，这里按最终生效的 1500 走。
+window-rule {
+    match app-id=r"^gnome-control-center$"
+    match app-id=r"^pavucontrol$"
+    default-column-width { proportion 0.5; }
+}
+
+// umbriel: default_scrolling_extent = 0.2
+window-rule {
+    match app-id=r"^steam$" title="Friends List"
+    match app-id=r"^steam$" title="好友列表"
+    default-column-width { proportion 0.2; }
+}
+
+// umbriel: default_scrolling_extent_px = 1500
+window-rule {
+    match app-id=r"^xdg-desktop-portal-gtk$"
+    default-column-width { fixed 1500; }
+}
+
+// 让 wezterm 自己决定初始尺寸
+window-rule {
+    match app-id=r"^org\.wezfurlong\.wezterm$"
+    default-column-width {
+    }
+}
