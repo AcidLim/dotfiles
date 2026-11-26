@@ -50,3 +50,9 @@ match.app_id = ["^waydroid$"]
 match.is_scratchpad = true
 border_color_focused = "#dabde2FF"
 border_color_unfocused = "#553f5dFF"
+# ---- 用阴影区分焦点 ----
+# umbriel 的 shadow 只有布尔开关（强度是全局的，见 appearance.toml），
+# 所以只能让未聚焦窗口不画阴影；状态选择器实时生效，切焦点立刻变。
+[[window_rule]]
+match.is_focused = false
+shadow = false

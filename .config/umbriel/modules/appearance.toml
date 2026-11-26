@@ -31,11 +31,13 @@ saturation = 1.5
 # niri: shadow { on; softness 20; spread 2; offset x=-4 y=-4 }
 # 注意：niri 的 shadow spread 在 Umbriel 中没有对应项；阴影颜色见 colors（现由
 # noctalia.toml 提供，默认 #0000007f）。
+# 未聚焦窗口的阴影，聚焦窗口靠 rule/70-decoration.toml 的 is_focused 规则加强
+# （umbriel 的 shadow 只有开关，没有每窗口的 softness，所以强度差异靠「关掉未聚焦的」）。
 [appearance.shadow]
 enabled = true
-softness = 20
-offset_x = -4
-offset_y = -4
+softness = 30
+offset_x = -6
+offset_y = -6
 
 # 全局关闭标题栏：平铺窗口不画，只有浮动窗口由 rule/70-decoration.toml 打开。
 #   off        = 不画
