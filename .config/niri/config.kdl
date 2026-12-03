@@ -15,7 +15,7 @@
 screenshot-path "~/Pictures/Screenshots/Niri-screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 // 隐藏窗口标题栏（能用 CSD 的客户端走 CSD）
-prefer-no-csd
+//prefer-no-csd
 
 // 取消启动时自动弹出快捷键教程
 hotkey-overlay {

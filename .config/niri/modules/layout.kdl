@@ -6,15 +6,18 @@
 
 layout {
     // umbriel layout.gap = 6
-    gaps 6
+    gaps 16
 
     center-focused-column "never"
 
+    always-center-single-column
+
     // umbriel layout.extent_presets = [0.33333, 0.5, 0.66667]
     preset-column-widths {
+        proportion 0.8
         proportion 0.33333
         proportion 0.5
-        proportion 0.66667
+        proportion 0.66667 
     }
 
     // umbriel layout.scrolling.default_extent_fraction = 0.5
