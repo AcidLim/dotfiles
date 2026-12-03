@@ -215,11 +215,15 @@
 # 重置窗口高度（Umbriel 无直接重置，设为最大高度）
 "Mod+Ctrl+R" = "window-set-secondary-extent 1.0"
 
-"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-maximize"
 "Mod+Alt+F" = "window-toggle-fullscreen"
 
 # 增加窗口宽度占满空闲空间
 "Mod+Ctrl+F" = "window-set-primary-extent 1.0"
+
+# 满宽 / 半宽切换（脚本按当前几何判断方向：>75% 就变 0.5，否则变 1.0）
+# repeat = false：窗口几何约 40ms 后才更新，按住不放连发会读到旧宽度、变成无效切换
+"Mod+F" = { action = "spawn ~/.config/umbriel/scripts/toggle-extent.sh", repeat = false }
 
 # 居中当前聚焦的colume
 "Mod+C" = "column-center"
