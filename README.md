@@ -45,7 +45,7 @@ dotfiles/
 │   │   ├── config.toml            # 主配置：只留 include 顺序 + general + environment
 │   │   ├── modules/               # appearance/input/layout/animations/binds/outputs/scratchpad
 │   │   │   └── rule/              # 窗口/层规则，00→80 编号即优先级（见该目录 README）
-│   │   └── scripts/               # maximized-bar.sh、umbriel-screenshot
+│   │   └── scripts/               # maximized.sh、toggle-extent.sh、umbriel-screenshot
 │   ├── noctalia/                  # Noctalia 外壳配置
 │   │   ├── noctalia-config.toml   # 主配置（含 [hooks] 壁纸钩子，回退用）
 │   │   ├── colors.json / plugins.json

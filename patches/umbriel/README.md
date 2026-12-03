@@ -13,7 +13,7 @@
 
 ## 为什么需要它
 
-`maximized-bar.sh` 这类脚本、以及 Noctalia 自己的 bar 订阅，都是「慢消费者」：事件按窗口变化成批到达，
+`maximized.sh` 这类脚本、以及 Noctalia 自己的 bar 订阅，都是「慢消费者」：事件按窗口变化成批到达，
 拖拽/缩放浮动窗口时位置按帧上报，消费端一慢就会撞上 256 KiB 上限被踢掉；客户端 `umbriel subscribe`
 收到 EOF 后静默 `exit 0`，看起来像「自己结束了」。
 
