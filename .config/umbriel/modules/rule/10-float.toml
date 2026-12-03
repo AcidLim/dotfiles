@@ -46,11 +46,14 @@ match.app_id = [
     "^wine$",                             # 另有 80-override 强制不透明/无模糊
     "^thunar$",                           # 1500x800 + 0.8
     "^com\\.follow\\.clash$",              # 1200x800
-    "^localsend$",                        # 1200x800 + 0.8 + 左上 700,280
+    "^org.localsend.localsend_app$",                        # 1200x800 + 0.8 + 左上 700,280
     "^io\\.ente\\.auth$",                  # 532x925
     "^io\\.github\\.nirimod$",             # 1500x800 + 0.8
     "^scrcpy$",
-    "^com\\.obsproject\\.Studio$",          # OBS：1316x834，见 20-size
+    "^com\\.obsproject\\.Studio$", # OBS：1316x834，见 20-size
+    "^cachyos-pi$",
+    "^com\\.guang233\\.Cirrus$",
+    
 ]
 
 # ---- 应用 + 标题 双重限定的浮动窗口 ----

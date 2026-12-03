@@ -13,7 +13,7 @@
 [appearance]
 drag_opacity = 1
 prefer_no_csd = true
-border_width = 2
+border_width = 1
 corner_radius = 0
 
 # niri: blur { passes 3; offset 3; noise 0.02; saturation 1.5 }
@@ -35,7 +35,7 @@ saturation = 1.5
 # （umbriel 的 shadow 只有开关，没有每窗口的 softness，所以强度差异靠「关掉未聚焦的」）。
 [appearance.shadow]
 enabled = true
-softness = 30
+softness = 40
 offset_x = -6
 offset_y = -6
 
@@ -49,10 +49,10 @@ offset_y = -6
 [appearance.title_bar]
 mode = "off"
 button_position = "left"
-title_align = "center"
+title_align = "left"
 buttons = ["minimize", "maximize", "close"]
 button_background = true
 # 圆点按钮（配色见 config.toml 的 [colors.title_bar]，只有那里压得过 noctalia）
-button_size = 14
+button_size = 16
 button_corner_radius = 7   # = 尺寸一半 → 正圆
 button_gap = 6

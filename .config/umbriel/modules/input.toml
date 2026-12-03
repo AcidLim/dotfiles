@@ -27,7 +27,7 @@ sensitivity = -0.15
 scroll_wheel_step = 60
 
 [input.focus]
-follows_mouse = false
+follows_mouse = "off"
 
 # niri: xcursor-theme "breeze_cursors" / xcursor-size 30 / hide-after-inactive-ms 15000
 [input.cursor]

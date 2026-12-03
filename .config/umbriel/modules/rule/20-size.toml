@@ -10,6 +10,10 @@ default_floating_size_px = { width = 1316, height = 834 }
 match.app_id = ["^com\\.obsproject\\.Studio$"]
 
 [[window_rule]]
+default_floating_size_px = {width = 1500, height = 1000}
+match.app_id = ["^com\\.guang233\\.Cirrus$"]
+
+[[window_rule]]
 default_floating_size_px = { width = 1200, height = 560 }
 match.app_id = ["^quickterminal$"]
 
@@ -29,11 +33,11 @@ match.app_id = [
     "^thunar$",
     "^nm-connection-editor$",
     "^io\\.github\\.nirimod$",
-]
+    ]
 
 [[window_rule]]
 default_floating_size_px = { width = 1200, height = 800 }
-match.app_id = ["^com\\.follow\\.clash$", "^localsend$"]
+match.app_id = ["^com\\.follow\\.clash$", "^org.localsend.localsend_app$"]
 
 [[window_rule]]
 default_floating_size_px = { width = 1200, height = 800 }
