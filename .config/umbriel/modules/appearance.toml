@@ -53,6 +53,6 @@ title_align = "left"
 buttons = ["minimize", "maximize", "close"]
 button_background = true
 # 圆点按钮（配色见 config.toml 的 [colors.title_bar]，只有那里压得过 noctalia）
-button_size = 16
+button_size = 15
 button_corner_radius = 7   # = 尺寸一半 → 正圆
 button_gap = 6
