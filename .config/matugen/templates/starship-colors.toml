@@ -1,182 +1,169 @@
-"$schema" = 'https://starship.rs/config-schema.json'
-format = """
-[](color_orange)\
+# Format Layout (Pawlette Standard Order: Who -> Where -> Git Context -> Proxy -> Duration)
+format = """\
+[╭╴](fg:magenta)\
 $os\
 $username\
-[](bg:color_yellow fg:color_orange)\
-$directory\
-[](fg:color_yellow bg:color_aqua)\
+(\
+    at \
+    $directory\
+)\
 $git_branch\
 $git_status\
-[](fg:color_aqua bg:color_blue)\
-$c\
-$cpp\
-$rust\
-$golang\
-$nodejs\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:color_blue bg:color_bg3)\
-$docker_context\
-$conda\
-$pixi\
-[](fg:color_bg3 bg:color_bg1)\
-$time\
-[ ](fg:color_bg1)\
-$line_break$character"""
+${custom.proxy}\
+(\
+    $python\
+    $conda\
+    $nodejs\
+    $c\
+    $rust\
+    $java\
+)$fill$cmd_duration
+[╰─](fg:magenta)$character\
+"""
+
 palette = 'colors'
+add_newline = true
 
 [palettes.colors]
-mustard = '#af8700'
+# Matugen 动态配色映射
+mustard      = '#af8700'
 color_orange = '{{colors.primary_fixed_dim.default.hex}}'
-color_fg0 = '{{colors.on_primary.default.hex}}'
-color_fg1 = '{{colors.on_surface.default.hex}}'
+color_fg0    = '{{colors.on_primary.default.hex}}'
+color_fg1    = '{{colors.on_surface.default.hex}}'
 color_purple = '{{colors.on_tertiary_container.default.hex}}'
-color_bg3 = '{{colors.secondary.default.hex}}'
-color_green = '{{colors.on_primary.default.hex}}'
-color_bg1 = '{{colors.secondary_container.default.hex}}'
-color_blue = '{{colors.inverse_primary.default.hex}}'
-color_red = '{{colors.primary.default.hex}}'
-color_aqua = '{{colors.on_secondary_container.default.hex}}'
+color_bg3    = '{{colors.secondary.default.hex}}'
+color_green  = '{{colors.on_primary.default.hex}}'
+color_bg1    = '{{colors.secondary_container.default.hex}}'
+color_blue   = '{{colors.inverse_primary.default.hex}}'
+color_red    = '{{colors.primary.default.hex}}'
+color_aqua   = '{{colors.on_secondary_container.default.hex}}'
 color_yellow = '{{colors.tertiary.default.hex}}'
 
-[os]
-disabled = false
-style = "bg:color_orange fg:color_fg0"
-
-[os.symbols]
-Windows = "󰍲"
-Ubuntu = "󰕈"
-SUSE = ""
-Raspbian = "󰐿"
-Mint = "󰣭"
-Macos = "󰀵"
-Manjaro = ""
-Linux = "󰌽"
-Gentoo = "󰣨"
-Fedora = "󰣛"
-Alpine = ""
-Amazon = ""
-Android = ""
-Arch = "󰣇"
-Artix = "󰣇"
-CachyOS = "󰣇"
-EndeavourOS = ""
-CentOS = ""
-Debian = "󰣚"
-Redhat = "󱄛"
-RedHatEnterprise = "󱄛"
-Pop = ""
-
-[username]
-show_always = true
-style_user = "bg:color_orange fg:color_fg0"
-style_root = "bg:color_orange fg:color_fg0"
-format = '[ $user ]($style)'
-
-[directory]
-style = "fg:color_fg0 bg:color_yellow"
-format = "[ $path ]($style)"
-truncation_length = 3
-truncation_symbol = "…/"
-
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Developer" = "󰲋 "
-
-[git_branch]
-symbol = ""
-style = "bg:color_aqua"
-format = '[[ $symbol $branch ](fg:color_fg0 bg:color_aqua)]($style)'
-
-[git_status]
-style = "bg:color_aqua"
-format = '[[($all_status$ahead_behind )](fg:color_fg0 bg:color_aqua)]($style)'
-
-[nodejs]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[c]
-symbol = " "
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[cpp]
-symbol = " "
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[rust]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[golang]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[php]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[java]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
-
-[haskell]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[python]
-symbol = ""
-style = "bg:color_blue"
-format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
-
-[docker_context]
-symbol = ""
-style = "bg:color_bg3"
-format = '[[ $symbol( $context) ](fg:#83a598 bg:color_bg3)]($style)'
-
-[conda]
-style = "bg:color_bg3"
-format = '[[ $symbol( $environment) ](fg:#83a598 bg:color_bg3)]($style)'
-
-[pixi]
-style = "bg:color_bg3"
-format = '[[ $symbol( $version)( $environment) ](fg:color_fg0 bg:color_bg3)]($style)'
-
-[time]
-disabled = false
-time_format = "%R"
-style = "bg:color_bg1"
-format = '[[  $time ](fg:color_fg1 bg:color_bg1)]($style)'
-
-[line_break]
-disabled = false
+# 兼容原模板语义色名的映射
+magenta      = '{{colors.primary_fixed_dim.default.hex}}'
+cyan         = '{{colors.tertiary.default.hex}}'
+yellow       = '{{colors.inverse_primary.default.hex}}'
+green        = '{{colors.secondary.default.hex}}'
+red          = '{{colors.error.default.hex}}'
 
 [character]
-disabled = false
-success_symbol = '[](bold fg:color_green)'
-error_symbol = '[](bold fg:color_red)'
-vimcmd_symbol = '[](bold fg:color_green)'
-vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
-vimcmd_replace_symbol = '[](bold fg:color_purple)'
-vimcmd_visual_symbol = '[](bold fg:color_yellow)'
+success_symbol = "[󰍟](fg:magenta)"
+error_symbol = "[󰍟](fg:red)"
 
+[os]
+format = "[$symbol]($style)"
+style = "bold magenta"
+disabled = false
+
+[os.symbols]
+Alpine = " "
+Arch = " "
+CachyOS = " "
+Debian = " "
+EndeavourOS = " "
+Fedora = " "
+Linux = " "
+Macos = " "
+Manjaro = " "
+Mint = " "
+NixOS = " "
+openSUSE = " "
+Pop = " "
+SUSE = " "
+Ubuntu = " "
+Windows = " "
+
+[username]
+style_user = "bold magenta"
+style_root = "bold red"
+format = "[$user]($style) "
+disabled = false
+show_always = true
+
+[directory]
+format = "[$path](bold fg:magenta)[$read_only]($read_only_style) "
+truncation_length = 2
+style = "fg:magenta"
+read_only_style = "fg:magenta"
+before_repo_root_style = "fg:magenta"
+truncation_symbol = "…/"
+truncate_to_repo = true
+read_only = "  "
+
+[time]
+disabled = true
+
+[cmd_duration]
+disabled = false
+format = "[ $duration]($style)"
+style = "bold fg:yellow"
+min_time = 0
+show_milliseconds = true
+
+[git_branch]
+format = "via [$symbol$branch]($style) "
+style = "bold fg:cyan"
+symbol = " "
+
+[git_status]
+disabled = false
+style = "bold fg:red"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[docker_context]
+disabled = false
+symbol = " "
+
+[package]
+disabled = false
+
+[nodejs]
+format = "[$symbol$version]($style) "
+style = "bold fg:green"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[python]
+disabled = false
+format = '[${symbol}${pyenv_prefix}(${version})( \($virtualenv\))]($style) '
+symbol = " "
+version_format = "${raw}"
+style = "bold fg:yellow"
+
+[conda]
+format = "[$symbol$environment]($style) "
+style = "bold fg:green"
+ignore_base = false
+disabled = false
+symbol = " "
+
+[java]
+format = "[$symbol$version]($style) "
+style = "bold fg:red"
+version_format = "${raw}"
+symbol = " "
+disabled = false
+
+[c]
+format = "[$symbol($version(-$name))]($style) "
+style = "bold fg:cyan"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[rust]
+format = "[$symbol$version]($style) "
+style = "bold fg:magenta"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[custom.proxy]
+command = "echo $http_proxy $all_proxy $HTTP_PROXY $ALL_PROXY | tr ' ' '\\n' | grep -v '^$' | head -n1 | sed -E 's|.*:||'"
+when = "test -n \"$http_proxy\" -o -n \"$all_proxy\" -o -n \"$HTTP_PROXY\" -o -n \"$ALL_PROXY\""
+style = "bold fg:yellow"
+format = "[󰲝 $output]($style) "
+
+[fill]
+symbol = " "
