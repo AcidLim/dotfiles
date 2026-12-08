@@ -78,5 +78,6 @@ application/gzip=org.gnome.FileRoller.desktop;
 text/x-shellscript=nvim.desktop;
 text/css=nvim.desktop;
 x-scheme-handler/antigravity=antigravity.desktop;
+application/x-trash=nvim.desktop;
 
 [Removed Associations]
