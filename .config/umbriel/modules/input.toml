@@ -31,6 +31,6 @@ follows_mouse = "off"
 
 # niri: xcursor-theme "breeze_cursors" / xcursor-size 30 / hide-after-inactive-ms 15000
 [input.cursor]
-theme = "breeze_cursors"
+theme = "N25-MIKU"
 size = 30
 hide_timeout_ms = 15000
