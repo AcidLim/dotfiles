@@ -38,6 +38,16 @@ text/css=nvim.desktop
 x-scheme-handler/clashmeta=flclash-url-handler.desktop
 x-scheme-handler/flclash=flclash-url-handler.desktop
 x-scheme-handler/antigravity=antigravity.desktop
+x-scheme-handler/http=userapp-Zen-1MFN03.desktop
+x-scheme-handler/https=userapp-Zen-1MFN03.desktop
+x-scheme-handler/chrome=userapp-Zen-1MFN03.desktop
+text/html=userapp-Zen-1MFN03.desktop
+application/x-extension-htm=userapp-Zen-1MFN03.desktop
+application/x-extension-html=userapp-Zen-1MFN03.desktop
+application/x-extension-shtml=userapp-Zen-1MFN03.desktop
+application/xhtml+xml=userapp-Zen-1MFN03.desktop
+application/x-extension-xhtml=userapp-Zen-1MFN03.desktop
+application/x-extension-xht=userapp-Zen-1MFN03.desktop
 
 [Added Associations]
 application/json=vim.desktop;nvim.desktop;
@@ -79,5 +89,15 @@ text/x-shellscript=nvim.desktop;
 text/css=nvim.desktop;
 x-scheme-handler/antigravity=antigravity.desktop;
 application/x-trash=nvim.desktop;
+x-scheme-handler/http=userapp-Zen-1MFN03.desktop;
+x-scheme-handler/https=userapp-Zen-1MFN03.desktop;
+x-scheme-handler/chrome=userapp-Zen-1MFN03.desktop;
+text/html=userapp-Zen-1MFN03.desktop;
+application/x-extension-htm=userapp-Zen-1MFN03.desktop;
+application/x-extension-html=userapp-Zen-1MFN03.desktop;
+application/x-extension-shtml=userapp-Zen-1MFN03.desktop;
+application/xhtml+xml=userapp-Zen-1MFN03.desktop;
+application/x-extension-xhtml=userapp-Zen-1MFN03.desktop;
+application/x-extension-xht=userapp-Zen-1MFN03.desktop;
 
 [Removed Associations]

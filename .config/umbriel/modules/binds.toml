@@ -17,7 +17,7 @@
 "Mod+Slash" = "spawn kitty --single-instance --class quickterminal"
 
 # 打开浏览器
-"Mod+B" = "spawn microsoft-edge-stable"
+"Mod+B" = "spawn zen"
 
 # opencode ai助手
 "Mod+Alt+O" = "spawn kitty --class opencode -e opencode"
