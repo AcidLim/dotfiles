@@ -51,3 +51,6 @@
 
 # 打好的包
 /patches/*/*.pkg.tar.*
+
+#fastfetch的logo软链接
+.config/fastfetch/current_logo.png
