@@ -58,6 +58,10 @@ match.app_id = [
 
 # ---- 应用 + 标题 双重限定的浮动窗口 ----
 [[window_rule]]
+match.app_id = "^zen$"         
+match.title = ["^设置$"]
+default_floating = true
+[[window_rule]]
 default_floating = true
 match.app_id = ["^steam$"]
 match.title = ["^Friends List$", "^好友列表$"]   # Steam 好友列表
@@ -127,8 +131,6 @@ match.app_id = ["^gnome-control-center$", "^pavucontrol$"]
 #match.app_id = "^org\\.wezfurlong\\.wezterm$"
 #[[window_rule]]
 #match.app_id = "^Alacritty$"
-#[[window_rule]]
-#match.app_id = "^zen$"          # 注意：zen 真实 app_id 是 ^app\\.zen_browser\\.zen$
 #[[window_rule]]
 #match.app_id = "^com\\.mitchellh\\.ghostty$"
 #[[window_rule]]
