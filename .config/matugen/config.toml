@@ -37,6 +37,7 @@ post_hook = 'bash ~/.cache/matugen/recoloricons.sh &'
 [templates.fastfetch]
 input_path = '~/.config/matugen/templates/fastfetch-config.jsonc'
 output_path = '~/.config/fastfetch/config.jsonc'
+post_hook = "~/.config/fastfetch/match_logo.sh $(grep -A 10 'logo' ~/.config/fastfetch/config.jsonc | grep 'color' | grep -oE '#[0-9a-fA-F]{6}' | head -n 1)"
 
 [templates.fuzzel]
 input_path = '~/.config/matugen/templates/fuzzel.ini'
