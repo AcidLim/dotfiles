@@ -59,8 +59,14 @@ match.app_id = [
 # ---- 应用 + 标题 双重限定的浮动窗口 ----
 [[window_rule]]
 match.app_id = "^zen$"         
+match.title = ["Zen 小窗$"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^zen$"         
 match.title = ["^设置$"]
 default_floating = true
+
 [[window_rule]]
 default_floating = true
 match.app_id = ["^steam$"]
