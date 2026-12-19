@@ -33,6 +33,7 @@ match.app_id = [
     "^thunar$",
     "^nm-connection-editor$",
     "^io\\.github\\.nirimod$",
+    "^org\\.gnome\\.seahorse\\.Application$"
     ]
 
 [[window_rule]]

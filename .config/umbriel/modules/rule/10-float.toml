@@ -53,6 +53,7 @@ match.app_id = [
     "^com\\.obsproject\\.Studio$", # OBS：1316x834，见 20-size
     "^cachyos-pi$",
     "^com\\.guang233\\.Cirrus$",
+    "^org\\.gnome\\.seahorse\\.Application$",
     
 ]
 
