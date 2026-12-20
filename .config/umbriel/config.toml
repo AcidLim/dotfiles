@@ -47,7 +47,7 @@ autostart = [
 ]
 mod_key = "Super"
 xwayland = true
-xwayland_native_resolution = false
+xwayland_native_resolution = true
 show_cheatsheet = false
 focus_on_activate = false
 honor_restored_maximize = false

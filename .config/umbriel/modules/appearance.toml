@@ -13,7 +13,7 @@
 [appearance]
 drag_opacity = 1
 prefer_no_csd = true
-border_width = 1
+border_width = 0
 corner_radius = 0
 
 # niri: blur { passes 3; offset 3; noise 0.02; saturation 1.5 }

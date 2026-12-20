@@ -33,12 +33,16 @@ match.app_id = [
     "^thunar$",
     "^nm-connection-editor$",
     "^io\\.github\\.nirimod$",
-    "^org\\.gnome\\.seahorse\\.Application$"
-    ]
+    "^org\\.gnome\\.seahorse\\.Application$",
+]
 
 [[window_rule]]
 default_floating_size_px = { width = 1200, height = 800 }
-match.app_id = ["^com\\.follow\\.clash$", "^org.localsend.localsend_app$"]
+match.app_id = [
+    "^com\\.follow\\.clash$",
+    "^org\\.jackhuang\\.hmcl\\.Launcher$",
+    "^org\\.localsend\\.localsend_app$",
+]
 
 [[window_rule]]
 default_floating_size_px = { width = 1200, height = 800 }
