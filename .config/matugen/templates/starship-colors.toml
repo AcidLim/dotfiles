@@ -14,9 +14,14 @@ ${custom.proxy}\
     $python\
     $conda\
     $nodejs\
+    $php\
     $c\
+    $cpp\
     $rust\
+    $golang\
     $java\
+    $kotlin\
+    $haskell\
 )$fill$cmd_duration
 [╰─](fg:magenta)$character\
 """
@@ -152,10 +157,45 @@ symbol = " "
 version_format = "${raw}"
 disabled = false
 
+[cpp]
+format = "[$symbol$version]($style) "
+style = "bold fg:cyan"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
 [rust]
 format = "[$symbol$version]($style) "
 style = "bold fg:magenta"
 symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[golang]
+format = "[$symbol$version]($style) "
+style = "bold fg:cyan"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[php]
+format = "[$symbol$version]($style) "
+style = "bold fg:magenta"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[kotlin]
+format = "[$symbol$version]($style) "
+style = "bold fg:yellow"
+symbol = " "
+version_format = "${raw}"
+disabled = false
+
+[haskell]
+format = "[$symbol$version]($style) "
+style = "bold fg:green"
+symbol = " "
 version_format = "${raw}"
 disabled = false
 
