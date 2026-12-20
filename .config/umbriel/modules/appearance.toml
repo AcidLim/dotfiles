@@ -19,6 +19,7 @@ corner_radius = 0
 # niri: blur { passes 3; offset 3; noise 0.02; saturation 1.5 }
 # niri 的 offset 在 Umbriel 里近似映射到 radius。
 [appearance.blur]
+client_requests = false
 enabled = true
 optimized = true
 passes = 3

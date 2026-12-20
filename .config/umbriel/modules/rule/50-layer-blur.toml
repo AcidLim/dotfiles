@@ -12,11 +12,17 @@ blur = true
 blur_optimized = false
 
 # ---- 状态栏：不模糊（它贴在壁纸上，模糊没有意义还费 GPU）----
-# 原来 ^noctalia-bar-bar$ / ^noctalia-bar-main$ 会被后面的
-# ^noctalia-(bar-[^"]+|...)$ 覆盖成 blur = true；那条正则已去掉 bar- 分支，
-# 所以现在这两条真正生效。
+# 用 ^noctalia-bar- 前缀覆盖所有 bar 变体：当前实际跑的是 noctalia-bar-top_main，
+# 旧配置只写了 bar-bar / bar-main，一直没命中。
 [[layer_rule]]
-match.namespace = ["^noctalia-bar-bar$", "^noctalia-bar-main$"]
+match.namespace = ["^noctalia-bar-"]
+blur = false
+
+# ---- 桌面小组件：不模糊（防御性写法，默认本来就不糊）----
+# 实际 namespace 形如 noctalia-desktop-widget-clock-000...，
+# 加上这条防止以后宽泛规则误伤。
+[[layer_rule]]
+match.namespace = ["^noctalia-desktop-widget-"]
 blur = false
 
 # ---- Noctalia 面板类组件：采实时内容（能透出背后的窗口）----

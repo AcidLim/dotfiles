@@ -24,7 +24,7 @@ natural_scroll = false
 left_handed = false
 accel_profile = "flat"
 sensitivity = -0.15
-scroll_wheel_step = 60
+scroll_factor = 1.0
 
 [input.focus]
 follows_mouse = "off"
