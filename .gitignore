@@ -54,3 +54,7 @@
 
 #fastfetch的logo软链接
 .config/fastfetch/current_logo.png
+
+#fish_greeting function
+.config/fish/functions/fish_greeting.fish
+
