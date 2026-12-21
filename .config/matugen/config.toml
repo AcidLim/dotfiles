@@ -47,3 +47,7 @@ output_path = '~/.config/fuzzel/colors.ini'
 input_path = '~/.config/matugen/templates/kitty-colors.conf'
 output_path = '~/.config/kitty/themes/Matugen.conf'
 post_hook = "kitty +kitten themes --reload-in=all Matugen"
+
+[templates.eza]
+input_path ='~/.config/matugen/templates/eza-theme.yml'
+output_path ='~/.config/eza/theme.yml'
