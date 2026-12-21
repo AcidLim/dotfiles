@@ -1,11 +1,21 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
 end
-set fish_greeting "Welcome back, Acid."
+
+set -gx LANG en_US.UTF-8
+set -gx LANGUAGE en_US:en
+set -gx LC_CTYPE zh_CN.UTF-8
+set -gx LC_TIME C.UTF-8
+
 set -p PATH ~/.local/bin
 starship init fish | source
 zoxide init fish --cmd cd | source
-# 111
+
+function fish_greeting
+    echo -s (set_color white)"Welcome back, "(set_color cyan --bold)"$USER"(set_color normal)
+end
+
+
 function y
 	set tmp (mktemp -t "yazi-cwd.XXXXXX")
 	yazi $argv --cwd-file="$tmp"
@@ -35,12 +45,6 @@ abbr reboot 'systemctl reboot'
 function sl 
 	command sl | lolcat	
 end
-function 滚
-	sysup 
-end
-#function raw
-#	command ~/.local/bin/random-anime-wallpaper-dms $argv
-#end
 
 function hmcl
 	bash /home/acid/Games/Minecraft/HMCL/hmcl.sh &; disown
