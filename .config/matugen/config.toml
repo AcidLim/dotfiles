@@ -51,3 +51,7 @@ post_hook = "kitty +kitten themes --reload-in=all Matugen"
 [templates.eza]
 input_path ='~/.config/matugen/templates/eza-theme.yml'
 output_path ='~/.config/eza/theme.yml'
+
+[templates.fish_greeting]
+input_path = "~/.config/matugen/templates/fish_greeting.fish"
+output_path = "~/.config/fish/functions/fish_greeting.fish"
