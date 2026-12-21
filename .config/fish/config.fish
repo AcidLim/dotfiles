@@ -11,11 +11,6 @@ set -p PATH ~/.local/bin
 starship init fish | source
 zoxide init fish --cmd cd | source
 
-function fish_greeting
-    echo -s (set_color white)"Welcome back, "(set_color cyan --bold)"$USER"(set_color normal)
-end
-
-
 function y
 	set tmp (mktemp -t "yazi-cwd.XXXXXX")
 	yazi $argv --cwd-file="$tmp"
