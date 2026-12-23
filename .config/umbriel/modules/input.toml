@@ -18,6 +18,10 @@ track_layout = "global"
 [input.touchpad]
 tap = true
 natural_scroll = true
+scroll_factor = {
+    horizontal = 1.0,
+    vertical = 0.4
+}
 
 [input.mouse]
 natural_scroll = false
