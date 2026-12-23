@@ -48,6 +48,7 @@ application/x-extension-shtml=userapp-Zen-1MFN03.desktop
 application/xhtml+xml=userapp-Zen-1MFN03.desktop
 application/x-extension-xhtml=userapp-Zen-1MFN03.desktop
 application/x-extension-xht=userapp-Zen-1MFN03.desktop
+x-scheme-handler/codex=chatgpt.desktop
 
 [Added Associations]
 application/json=vim.desktop;nvim.desktop;
