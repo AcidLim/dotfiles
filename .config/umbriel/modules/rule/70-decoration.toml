@@ -17,7 +17,7 @@ title_bar = "negotiated"
 # 状态选择器，Mod+V 切浮动/平铺会立即生效。
 [[window_rule]]
 match.is_floating = true
-corner_radius = 12
+corner_radius = 16
 
 # 贴边最大化（window-toggle-maximize-to-edges）不要圆角。
 # 必须排在浮动规则之后；该选择器随窗口状态实时刷新。
