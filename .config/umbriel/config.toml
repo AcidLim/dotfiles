@@ -39,9 +39,7 @@ autostart = [
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
     "sh -c 'systemctl --user set-environment XDG_SESSION_CLASS=user'",
     "fcitx5",
-    "sh -c '~/.config/niri/scripts/screenshot-sound.sh'",
     "xhost +si:localuser:root",
-    "sh -c 'sleep 3 && noctalia msg wallpaper-random'",
     "systemctl --user start linuxqq-clipsync",
     "bash ~/.config/umbriel/scripts/maximized.sh",
 ]
