@@ -253,15 +253,36 @@
 #"Print" = "spawn grim -g \"$(slurp)\" && pkill -f -USR1 screenshot-sound.sh"
 #"Ctrl+Print" = "spawn grim -g \"$(slurp -w 0)\" && pkill -f -USR1 screenshot-sound.sh"
 #"Shift+Print" = "spawn grim && pkill -f -USR1 screenshot-sound.sh"
-"Mod+Alt+A"               = "spawn umbriel-screenshot region"    # 区域截图
-"Mod+Alt+Ctrl+A"          = "spawn umbriel-screenshot window"    # 聚焦窗口截图（原来无效）
-"Mod+Alt+Ctrl+Shift+A"    = "spawn umbriel-screenshot monitor"   # 全部显示器
-"Print"                   = "spawn umbriel-screenshot region"
-"Ctrl+Print"              = "spawn umbriel-screenshot window"
-"Shift+Print"             = "spawn umbriel-screenshot monitor"
-"Mod+Shift+S" = "spawn wl-paste | satty -f -"  #截图后使用此快捷键编辑
+#"Mod+Alt+A"               = "spawn umbriel-screenshot region"    # 区域截图
+#"Mod+Alt+Ctrl+A"          = "spawn umbriel-screenshot window"    # 聚焦窗口截图（原来无效）
+#"Mod+Alt+Ctrl+Shift+A"    = "spawn umbriel-screenshot monitor"   # 全部显示器
+#"Print"                   = "spawn umbriel-screenshot region"
+#"Ctrl+Print"              = "spawn umbriel-screenshot window"
+#"Shift+Print"             = "spawn umbriel-screenshot monitor"
+#"Mod+Shift+S" = "spawn wl-paste | satty -f -"  #截图后使用此快捷键编辑
+# ==================== 截图相关（Noctalia） ====================
 
+# 区域截图
+"Mod+Alt+A" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+
+# 区域截图
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+
+# 聚焦窗口截图
+"Mod+Alt+Ctrl+A" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# 全部显示器截图
+"Mod+Alt+Ctrl+Shift+A" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }
+
+# 截图后使用 Satty 编辑（读取剪贴板中的图片）
+"Mod+Shift+S" = { action = "spawn sh -c 'wl-paste | satty -f -'", repeat = false }
+
+
+# ==================== 快捷键拦截 ====================
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
 "Mod+Shift+E" = "session-quit"
 
 # 电源菜单
