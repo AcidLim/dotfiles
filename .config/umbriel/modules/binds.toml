@@ -156,8 +156,6 @@
 "Mod+Shift+Alt+D" = "workspace-move-to-output-right"
 "Mod+Shift+Alt+A" = "workspace-move-to-output-left"
 
-"Mod+Shift+Alt+K" = "workspace-move-to-output-up"
-"Mod+Shift+Alt+J" = "workspace-move-to-output-down"
 "Mod+Shift+Alt+L" = "workspace-move-to-output-right"
 "Mod+Shift+Alt+H" = "workspace-move-to-output-left"
 
@@ -173,6 +171,10 @@
 # 再加上ctrl移动窗口
 "Mod+Ctrl+Shift+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
 "Mod+Ctrl+Shift+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+
+# 再加上alt搬运工作区本身（与键盘 Mod+Shift+Alt+J/K 同义：Shift+Alt = 搬工作区）
+"Mod+Shift+Alt+WheelDown" = { action = "workspace-move-down", cooldown_ms = 150 }
+"Mod+Shift+Alt+WheelUp" = { action = "workspace-move-up", cooldown_ms = 150 }
 
 # mod+滚轮上下 左右切换聚焦
 "Mod+WheelDown" = "window-focus-right"
@@ -318,37 +320,48 @@
 #"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
 
 
-# === 工作区导航补充 (无冲突项) ===
+# === 工作区导航 ===
+# Alt 是工作区层，J/K 是下/上；Ctrl 是搬列，Shift 是搬工作区本身。
+# 鼠标对应：Mod+Shift+滚轮切换、Mod+Ctrl+Shift+滚轮搬列、
+# Mod+Shift+Alt+滚轮搬工作区（见上方滚轮段）。旧的 U/I 组合方向感
+# 与键位左右关系对不上，已移除。
+"Mod+Alt+J" = "workspace-next"
+"Mod+Alt+K" = "workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 "Mod+Page_Up" = "workspace-previous"
-"Mod+U" = "workspace-next"
-"Mod+I" = "workspace-previous"
 
-"Mod+Ctrl+U" = "column-move-to-workspace-next"
-"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+# 回到上一个工作区（可跨显示器）
+"Mod+Alt+Tab" = { action = "workspace-focus-last", repeat = false }
 
+"Mod+Ctrl+Alt+J" = "column-move-to-workspace-next"
+"Mod+Ctrl+Alt+K" = "column-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+
+# 搬运工作区本身：与相邻工作区换顺序
+"Mod+Shift+Alt+J" = "workspace-move-down"
+"Mod+Shift+Alt+K" = "workspace-move-up"
 "Mod+Shift+Page_Down" = "workspace-move-down"
 "Mod+Shift+Page_Up" = "workspace-move-up"
-"Mod+Shift+U" = "workspace-move-down"
-"Mod+Shift+I" = "workspace-move-up"
 
 # === 数字工作区 (1-9) ===
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+# 注意：裸数字是工作区名字而非位置，按位置切换必须写 --index。
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
 
-"Mod+Ctrl+1" = "column-move-to-workspace 1"
-"Mod+Ctrl+2" = "column-move-to-workspace 2"
-"Mod+Ctrl+3" = "column-move-to-workspace 3"
-"Mod+Ctrl+4" = "column-move-to-workspace 4"
-"Mod+Ctrl+5" = "column-move-to-workspace 5"
-"Mod+Ctrl+6" = "column-move-to-workspace 6"
-"Mod+Ctrl+7" = "column-move-to-workspace 7"
-"Mod+Ctrl+8" = "column-move-to-workspace 8"
-"Mod+Ctrl+9" = "column-move-to-workspace 9"
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
