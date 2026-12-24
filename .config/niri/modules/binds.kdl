@@ -133,8 +133,6 @@ binds {
     Mod+Shift+Alt+D  { move-workspace-to-monitor-right; }
     Mod+Shift+Alt+A  { move-workspace-to-monitor-left; }
 
-    Mod+Shift+Alt+K  { move-workspace-to-monitor-up; }
-    Mod+Shift+Alt+J  { move-workspace-to-monitor-down; }
     Mod+Shift+Alt+L  { move-workspace-to-monitor-right; }
     Mod+Shift+Alt+H  { move-workspace-to-monitor-left; }
 
@@ -149,6 +147,9 @@ binds {
     //再加上ctrl移动窗口
     Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
     Mod+Ctrl+Shift+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+    //再加上alt搬运工作区本身（与键盘 Mod+Shift+Alt+J/K 同义：Shift+Alt = 搬工作区）
+    Mod+Shift+Alt+WheelScrollDown cooldown-ms=150 { move-workspace-down; }
+    Mod+Shift+Alt+WheelScrollUp cooldown-ms=150 { move-workspace-up; }
 
     // mod+滚轮上下 左右切换聚焦
     Mod+WheelScrollDown hotkey-overlay-title="滚轮切换聚焦 Change focus with wheel"   { focus-column-right; }
@@ -244,19 +245,29 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn "sh" "-c" "ddcutil setvcp 10 + 10"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "sh" "-c" "ddcutil setvcp 10 - 10"; }
 
-    // === 工作区导航补充 (无冲突项) ===
+    // === 工作区导航 ===
+    // Alt 是工作区层，J/K 是下/上；Ctrl 是搬列，Shift 是搬工作区本身。
+    // 鼠标对应：Mod+Shift+滚轮切换、Mod+Ctrl+Shift+滚轮搬列、
+    // Mod+Shift+Alt+滚轮搬工作区（见上方滚轮段）。旧的 U/I 组合方向感
+    // 与键位左右关系对不上，已移除。
+    Mod+Alt+J              { focus-workspace-down; }
+    Mod+Alt+K              { focus-workspace-up; }
     Mod+Page_Down          { focus-workspace-down; }
     Mod+Page_Up            { focus-workspace-up; }
-    Mod+U                  { focus-workspace-down; }
-    Mod+I                  { focus-workspace-up; }
-    
-    Mod+Ctrl+U             { move-column-to-workspace-down; }
-    Mod+Ctrl+I             { move-column-to-workspace-up; }
-    
+
+    // 回到上一个工作区
+    Mod+Alt+Tab            { focus-workspace-previous; }
+
+    Mod+Ctrl+Alt+J         { move-column-to-workspace-down; }
+    Mod+Ctrl+Alt+K         { move-column-to-workspace-up; }
+    Mod+Ctrl+Page_Down     { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up       { move-column-to-workspace-up; }
+
+    // 搬运工作区本身：与相邻工作区换顺序
+    Mod+Shift+Alt+J        { move-workspace-down; }
+    Mod+Shift+Alt+K        { move-workspace-up; }
     Mod+Shift+Page_Down    { move-workspace-down; }
     Mod+Shift+Page_Up      { move-workspace-up; }
-    Mod+Shift+U            { move-workspace-down; }
-    Mod+Shift+I            { move-workspace-up; }
 
     // === 数字工作区 (1-9) ===
     Mod+1 { focus-workspace 1; }
