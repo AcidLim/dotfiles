@@ -53,8 +53,9 @@
 /patches/*/*.pkg.tar.*
 
 #fastfetch的logo软链接
-.config/fastfetch/current_logo.png
+/.config/fastfetch/current_logo.png
 
-#fish_greeting function
-.config/fish/functions/fish_greeting.fish
+#fish
+/.config/fish/functions/fish_greeting.fish
+/.config/fish/fish_variables
 
